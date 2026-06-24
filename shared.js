@@ -1,5 +1,5 @@
 /* ===== 공용 설정 ===== */
-const APPS_SCRIPT_URL = 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwxR9E7_o1A326fWue2xK9BhPPz0dogZ8kefF0Ji7Br057x9S_jXf4B534FZlXkNSwZ/exec';
 const USERS = ['마리', '뱅스'];
 const THEMES = [
   { id: 'sage', label: '세이지 그린' },
