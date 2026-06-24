@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>마리&뱅스 가계부</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body class="theme-sage">
+<div class="m-header">
+  <div>
+    <div class="brand">🏠 가계부</div>
+    <div class="who" id="who-label"></div>
+  </div>
+  <div class="switch-link" id="switch-link" style="font-size:12px;color:var(--text-mute);text-decoration:underline;">바꾸기</div>
+</div>
+
+<div class="m-main">
+  <div id="view-submit" class="view"></div>
+  <div id="view-browse" class="view" style="display:none"></div>
+  <div id="view-settings" class="view" style="display:none"></div>
+</div>
+
+<div class="tabbar">
+  <button class="tab-btn active" data-view="submit"><span class="ic">📝</span>제출</button>
+  <button class="tab-btn" data-view="browse"><span class="ic">🔍</span>열람</button>
+  <button class="tab-btn" data-view="settings"><span class="ic">⚙️</span>설정</button>
+</div>
+
+<div class="sheet-backdrop" id="filter-sheet">
+  <div class="sheet" id="filter-sheet-box"></div>
+</div>
+<div class="sheet-backdrop" id="edit-sheet">
+  <div class="sheet" id="edit-sheet-box"></div>
+</div>
+
+<script src="shared.js"></script>
+<script src="mobile.js"></script>
+</body>
+</html>

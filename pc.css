@@ -1,0 +1,66 @@
+body { min-height: 100vh; }
+.app-shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 220px;
+  flex: 0 0 220px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sidebar .brand { font-size: 17px; font-weight: 800; margin-bottom: 4px; padding: 0 8px; }
+.sidebar .who { font-size: 13px; color: var(--text-mute); margin-bottom: 22px; padding: 0 8px; }
+.nav-btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 12px; border-radius: 10px; border: none; background: transparent;
+  font-size: 14.5px; font-weight: 600; color: var(--text-mute); text-align: left;
+}
+.nav-btn:hover { background: var(--surface-2); }
+.nav-btn.active { background: var(--primary); color: var(--primary-text); }
+.sidebar-foot { margin-top: auto; }
+.switch-link { font-size: 12.5px; color: var(--text-mute); text-decoration: underline; cursor: pointer; padding: 8px; }
+
+.main { flex: 1; padding: 32px 40px; max-width: 1180px; }
+.view-title { font-size: 22px; font-weight: 800; margin: 0 0 24px; }
+
+/* 제출 */
+.submit-grid { display: grid; grid-template-columns: 320px 1fr; gap: 28px; align-items: start; }
+.submit-form { padding: 24px; }
+.submit-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.recent-log { margin-top: 18px; padding: 18px; }
+.recent-log h3 { margin: 0 0 10px; font-size: 14px; color: var(--text-mute); }
+.recent-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+.recent-item:last-child { border-bottom: none; }
+
+/* 열람 */
+.browse-grid { display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start; }
+.filter-panel { padding: 20px; position: sticky; top: 20px; }
+.filter-panel h3 { font-size: 14px; margin: 0 0 14px; color: var(--text-mute); }
+.summary-bar { display: flex; gap: 16px; margin-bottom: 18px; }
+.summary-card { flex: 1; padding: 16px 18px; }
+.summary-card .label { font-size: 12px; color: var(--text-mute); }
+.summary-card .value { font-size: 20px; font-weight: 800; margin-top: 4px; }
+table.expense-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.expense-table th, table.expense-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+table.expense-table th { color: var(--text-mute); font-weight: 600; font-size: 12.5px; }
+table.expense-table tbody tr:hover { background: var(--surface-2); }
+.amount-cell { text-align: right; font-weight: 700; }
+.row-actions button { background: none; border: none; cursor: pointer; font-size: 14px; padding: 4px 6px; color: var(--text-mute); }
+.row-actions button:hover { color: var(--primary); }
+
+/* 설정 */
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.category-card { padding: 18px; margin-bottom: 14px; }
+.category-card .cat-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.category-card .cat-head strong { font-size: 15.5px; }
+.subitem-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.add-inline { display: flex; gap: 8px; }
+.add-inline input { flex: 1; }
+.theme-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.theme-swatch { padding: 14px 8px; border-radius: 12px; border: 2px solid var(--border); text-align: center; font-size: 12px; cursor: pointer; }
+.theme-swatch.selected { border-color: var(--primary); }
+.swatch-dots { display: flex; justify-content: center; gap: 4px; margin-bottom: 8px; }
+.swatch-dots span { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }

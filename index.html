@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마리&뱅스 가계부</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  .landing { width: min(420px, 92vw); padding: 36px 28px; text-align: center; }
+  .landing h1 { font-size: 22px; margin: 0 0 6px; }
+  .landing p.sub { color: var(--text-mute); font-size: 13px; margin: 0 0 28px; }
+  .step { margin-bottom: 24px; }
+  .step-label { font-size: 13px; font-weight: 700; color: var(--text-mute); margin-bottom: 10px; text-align: left; }
+  .choice-row { display: flex; gap: 10px; }
+  .choice-btn {
+    flex: 1; padding: 16px 10px; border-radius: 12px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 15px; font-weight: 600;
+  }
+  .choice-btn.selected { border-color: var(--primary); background: var(--surface-2); color: var(--primary); }
+  .enter-btn { width: 100%; padding: 14px; font-size: 16px; margin-top: 6px; }
+</style>
+</head>
+<body class="theme-sage">
+<div class="landing card">
+  <h1>🏠 마리 &amp; 뱅스 가계부</h1>
+  <p class="sub">누구인지, 어떤 화면으로 볼지 골라줘</p>
+
+  <div class="step">
+    <div class="step-label">1. 사용자 선택</div>
+    <div class="choice-row" id="user-row"></div>
+  </div>
+
+  <div class="step">
+    <div class="step-label">2. 화면 선택</div>
+    <div class="choice-row" id="device-row">
+      <button class="choice-btn" data-device="pc">🖥️ PC 버전</button>
+      <button class="choice-btn" data-device="mobile">📱 모바일 버전</button>
+    </div>
+  </div>
+
+  <button class="btn btn-primary enter-btn" id="enter-btn" disabled>들어가기</button>
+</div>
+
+<script src="shared.js"></script>
+<script>
+  const userRow = document.getElementById('user-row');
+  USERS.forEach(function (u) {
+    const b = document.createElement('button');
+    b.className = 'choice-btn';
+    b.textContent = (u === '마리' ? '👩 ' : '👨 ') + u;
+    b.setAttribute('data-user', u);
+    userRow.appendChild(b);
+  });
+
+  let selUser = Session.user || '';
+  let selDevice = Session.device || (window.innerWidth < 760 ? 'mobile' : 'pc');
+
+  function refresh() {
+    document.querySelectorAll('#user-row .choice-btn').forEach(function (b) {
+      b.classList.toggle('selected', b.getAttribute('data-user') === selUser);
+    });
+    document.querySelectorAll('#device-row .choice-btn').forEach(function (b) {
+      b.classList.toggle('selected', b.getAttribute('data-device') === selDevice);
+    });
+    document.getElementById('enter-btn').disabled = !(selUser && selDevice);
+  }
+
+  userRow.addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-user]');
+    if (!btn) return;
+    selUser = btn.getAttribute('data-user');
+    refresh();
+  });
+  document.getElementById('device-row').addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-device]');
+    if (!btn) return;
+    selDevice = btn.getAttribute('data-device');
+    refresh();
+  });
+  document.getElementById('enter-btn').addEventListener('click', function () {
+    Session.user = selUser;
+    Session.device = selDevice;
+    location.href = selDevice === 'pc' ? 'pc.html' : 'mobile.html';
+  });
+
+  refresh();
+</script>
+</body>
+</html>
